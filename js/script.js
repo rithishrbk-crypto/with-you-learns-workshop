@@ -54,11 +54,16 @@
     menu.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open);
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.setAttribute("aria-hidden", String(!open));
+    menu.inert = !open;
     document.body.classList.toggle("no-scroll", open);
   }
   btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
   $$("#mobile-menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("resize", () => {
+    if (matchMedia("(min-width: 1024px)").matches) setMenu(false);
+  });
 
   // Nav state + back to top
   const nav = $("#nav"), top = $("#to-top");
