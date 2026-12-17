@@ -3,16 +3,14 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Future workshops: add entries here and they render in the syllabus section.
   const syllabus = [
-    ["Introduction to Artificial Intelligence", ["What is AI?", "AI in everyday life", "How AI helps students"]],
-    ["AI as a Study Assistant", ["Understand difficult subjects", "Summarize lessons", "Generate practice questions"]],
-    ["AI Image Generation", ["Generate creative images", "Create characters and illustrations", "Learn image prompting"]],
-    ["AI Poster & Graphic Design", ["Create school event posters", "Design invitations", "Create awareness campaigns"]],
-    ["AI Presentation Creator", ["Generate presentation outlines", "Create impressive slides", "Improve school projects"]],
-    ["AI Mini-Game Development", ["Generate game ideas", "Create basic game code with AI", "Build a simple browser-based mini-game"]],
-    ["Hands-on AI Creative Challenge", ["Theme: SAVE OUR PLANET"]],
-    ["Interactive AI Quiz & Q&A", ["Test what you learned", "Ask your questions live"]]
+    ["Understanding Artificial Intelligence", ["What is AI and Generative AI?", "How AI works in everyday life", "Types of AI tools", "Opportunities and limitations"]],
+    ["AI Tools & Prompt Engineering", ["Explore AI assistants", "Write effective prompts", "Generate ideas, summaries and solutions", "Research and information gathering"]],
+    ["AI for Students, Careers & Productivity", ["Study assistance and exam preparation", "Resume and cover letter creation", "Interview preparation", "Emails, reports and professional writing", "Daily task organization"]],
+    ["AI for Business & Digital Marketing", ["Business ideas and marketing strategies", "Social media posts and captions", "Promotional posters and advertisements", "Product descriptions", "Customer communication and support"]],
+    ["AI Image, Design & Presentations", ["Generate images using AI", "Create posters and graphics", "Prepare presentations", "Convert ideas into visual content"]],
+    ["AI Productivity & Automation", ["Understand AI-powered workflows", "Explore repetitive-task automation", "Discover tools for everyday work", "Responsible AI and data privacy"]],
+    ["Hands-on AI Challenge & Q&A", ["Complete a practical AI activity", "Solve a student or business challenge", "Interactive quiz", "Questions and answers"]]
   ];
   const list = $("#syllabus-list");
   if (list) list.innerHTML = syllabus.map((s, i) => `
@@ -21,6 +19,35 @@
       <div><h3 class="font-display text-xl md:text-2xl leading-snug">${s[0]}</h3>
       <ul class="mt-2 flex flex-wrap gap-2">${s[1].map(t => `<li class="chip">${t}</li>`).join("")}</ul></div>
     </li>`).join("");
+
+  // Count down to local midnight at the start of 10 January 2027.
+  const countdown = $("#countdown");
+  const countdownLabel = $("#countdown-label");
+  if (countdown && countdownLabel) {
+    const target = new Date(2027, 0, 10).getTime();
+    const units = {
+      days: 86400,
+      hours: 3600,
+      minutes: 60,
+      seconds: 1
+    };
+    let countdownInterval;
+    function updateCountdown() {
+      let remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      Object.entries(units).forEach(([unit, seconds]) => {
+        const value = Math.floor(remaining / seconds);
+        remaining %= seconds;
+        const output = $(`[data-countdown="${unit}"]`, countdown);
+        if (output) output.textContent = String(value).padStart(2, "0");
+      });
+      if (target <= Date.now()) {
+        countdownLabel.textContent = "The workshop date has arrived.";
+        if (countdownInterval) clearInterval(countdownInterval);
+      }
+    }
+    updateCountdown();
+    if (target > Date.now()) countdownInterval = setInterval(updateCountdown, 1000);
+  }
 
   // Toast
   const toast = $("#toast");
